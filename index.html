@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naija Delight - Authentic Nigerian Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #008751;
+            --primary-dark: #005732;
+            --secondary: #ff9900;
+            --light: #f8f9fa;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 135, 81, 0.2);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: transparent;
+            color: var(--dark);
+            font-size: 1.4rem;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            min-height: calc(100vh - 120px);
+            gap: 2rem;
+        }
+
+        /* Customer Menu */
+        .customer-section {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .welcome-banner h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-banner p {
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .category-title i {
+            color: var(--secondary);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            border: 1px solid #eee;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-image {
+            height: 200px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .item-details {
+            padding: 1.5rem;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .item-desc {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .naira {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart:hover {
+            background: #e68900;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Cart Sidebar */
+        .cart-section {
+            width: 380px;
+            background: white;
+            border-left: 1px solid var(--light-gray);
+            padding: 2rem;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .clear-cart {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cart-items {
+            margin: 1.5rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            gap: 1rem;
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--light-gray);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--light-gray);
+        }
+
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .remove-item {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+        }
+
+        .cart-total {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--light-gray);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px aqua;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--gray);
+            padding: 3rem 1rem;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+
+        /* Owner Panel */
+        .owner-section {
+            display: none;
+            padding: 2rem 0;
+            width: 100%;
+        }
+
+        .owner-section.active {
+            display: block;
+        }
+
+        .owner-header {
+            background: linear-gradient(135deg, var(--primary-dark), #004226);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .owner-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .owner-controls {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Image Upload Styles */
+        .image-upload-container {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--primary);
+            background: #f5f9f7;
+        }
+
+        .image-upload-container i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .image-upload-container p {
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .image-upload-container small {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        #imagePreview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .image-preview-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .image-preview-container:hover .remove-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .uploaded-image {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .owner-food-list {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .food-item:hover {
+            background: #f9f9f9;
+        }
+
+        .food-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .food-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-info h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .food-info p {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .food-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .food-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .food-actions button {
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Authentication Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-content {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .auth-content i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-content h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .auth-content p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .passcode-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .passcode-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .auth-error {
+            color: var(--danger);
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #f0f0f0;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 1.2rem 1.8rem;
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            animation: slideIn 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 400px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.info {
+            background: var(--primary);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .cart-section {
+                width: 100%;
+                height: auto;
+                position: static;
+                border-left: none;
+                border-top: 1px solid var(--light-gray);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .food-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            
+            .food-content {
+                width: 100%;
+            }
+            
+            .food-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .nav-btn span {
+                display: none;
+            }
+            
+            .nav-btn {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <div class="logo-text">
+                        <span>DINE'S FAVY</span>
+                        <span class="logo-sub">Dine, Smile and feel at home</span>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <button class="cart-btn" id="cartToggle">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="nav-btn" id="ownerToggle">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Owner Panel</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Customer Menu -->
+        <section class="customer-section" id="customerSection">
+            <div class="welcome-banner">
+                <h1><i class="fas fa-pepper-hot"></i> DINE'S FAVY</h1>
+                <p>Dine's Favy resturant is your go-to spot for tasty and comforting meals. We serve great food in a warm, welcoming space perfect for anyone who loves good flavour and good vibes. Come enjoy the flavour in every bite!.</p>
+            </div>
+            
+            <div id="menuContainer">
+                <!-- Menu will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-section" id="cartSection">
+            <div class="cart-header">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-bag"></i>
+                    Your Order
+                </h2>
+                <button class="clear-cart" id="clearCartBtn">
+                    <i class="fas fa-trash-alt"></i>
+                    Clear All
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="emptyCart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add delicious items from our menu</p>
+                </div>
+            </div>
+            
+            <div class="cart-total" style="display: none;" id="cartTotalSection">
+                <span>Total Amount:</span>
+                <span id="cartTotal">₦0</span>
+            </div>
+            
+            <button class="checkout-btn" style="display: none;" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i>
+                Proceed to Checkout
+            </button>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <small style="color: var(--gray);">
+                    <i class="fas fa-info-circle"></i>
+                    Free delivery on orders over ₦5,000
+                </small>
+            </div>
+        </aside>
+
+        <!-- Owner Panel -->
+        <section class="owner-section" id="ownerSection">
+            <div class="owner-header">
+                <h1><i class="fas fa-user-shield"></i> Restaurant Owner Dashboard</h1>
+                <p>Manage your menu, prices, and track orders</p>
+            </div>
+            
+            <div class="owner-controls">
+                <h2 style="margin-bottom: 1.8rem; color: var(--primary);">
+                    <i class="fas fa-plus-circle"></i>
+                    Add New Menu Item
+                </h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="foodName">Food Name *</label>
+                        <input type="text" id="foodName" class="form-control" placeholder="e.g., Jollof Rice with Chicken">
+                    </div>
+                    <div class="form-group">
+                        <label for="foodPrice">Price (₦) *</label>
+                        <input type="number" id="foodPrice" class="form-control" placeholder="e.g., 3500" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foodDescription">Description *</label>
+                    <textarea id="foodDescription" class="form-control" rows="3" placeholder="Describe the food item..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foodCategory">Category *</label>
+                    <select id="foodCategory" class="form-control">
+                        <option value="swallows">Swallows & Soups</option>
+                        <option value="rice">Rice Dishes</option>
+                        <option value="proteins">Proteins & Meat</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="drinks">Drinks</option>
+                        <option value="desserts">Desserts</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Food Image *</label>
+                    <div class="image-upload-container" id="imageUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag & drop</p>
+                        <p>PNG, JPG, WebP (Max 5MB)</p>
+                        <small>Or paste image URL in text field below</small>
+                    </div>
+                    <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+                    <input type="text" id="imageUrlInput" class="form-control" placeholder="Or enter image URL here" style="margin-top: 1rem;">
+                    <div class="image-preview-container" id="imagePreviewContainer" style="margin-top: 1rem; display: none;">
+                        <img id="imagePreview" alt="Image Preview">
+                        <button class="remove-image" id="removeImageBtn">&times;</button>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="addFoodBtn">
+                        <i class="fas fa-plus"></i>
+                        Add to Menu
+                    </button>
+                    <button class="btn btn-secondary" id="resetFormBtn">
+                        <i class="fas fa-redo"></i>
+                        Clear Form
+                    </button>
+                </div>
+            </div>
+            
+            <div class="owner-food-list">
+                <h2 style="margin-bottom: 1.8rem; color: var(--primary);">
+                    <i class="fas fa-list"></i>
+                    Current Menu Items
+                </h2>
+                <div id="foodList">
+                    <!-- Food items will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <i class="fas fa-lock"></i>
+            <h2>Owner Access Required</h2>
+            <p>Please enter the owner passcode to access the management panel</p>
+            <div class="auth-error" id="authError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Incorrect passcode. Please try again.</span>
+            </div>
+            <input type="password" class="passcode-input" id="passcodeInput" placeholder="Enter passcode" maxlength="4">
+            <button class="btn btn-primary" id="submitPasscode" style="width: 100%;">
+                <i class="fas fa-unlock"></i>
+                Access Owner Panel
+            </button>
+            <div style="margin-top: 1.5rem;">
+                <small style="color: var(--gray);">Default passcode: 1234 (Change in code for production)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-receipt"></i> Order Confirmation</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <div id="orderSummary">
+                <!-- Order summary will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" style="width: 100%; padding: 1.2rem;" id="confirmOrderBtn">
+                    <i class="fas fa-check-circle"></i>
+                    Confirm & Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" style="display: none;"></div>
+
+    <script>
+        // Initialize with real Nigerian food images
+        let menuData = {
+            "swallows": [
+                { 
+                    id: 1, 
+                    name: "Pounded Yam & Egusi Soup", 
+                    description: "Fresh pounded yam served with rich egusi soup, assorted meat and fish", 
+                    price: 3500, 
+                    image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 2, 
+                    name: "Eba & Ogbono Soup", 
+                    description: "Garri swallow with draw soup, stockfish and assorted meat", 
+                    price: 2800, 
+                    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 3, 
+                    name: "Fufu & Vegetable Soup", 
+                    description: "Cassava fufu with efo riro vegetable soup", 
+                    price: 3200, 
+                    image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                }
+            ],
+            "rice": [
+                { 
+                    id: 4, 
+                    name: "Party Jollof Rice", 
+                    description: "Authentic Nigerian party jollof rice with chicken, plantain and coleslaw", 
+                    price: 4500, 
+                    image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 5, 
+                    name: "Fried Rice Special", 
+                    description: "Nigerian fried rice with liver, shrimp, vegetables and chicken", 
+                    price: 4200, 
+                    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 6, 
+                    name: "Coconut Rice with Fish", 
+                    description: "Fragrant coconut rice served with grilled fish and vegetables", 
+                    price: 3800, 
+                    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                }
+            ],
+            "proteins": [
+                { 
+                    id: 7, 
+                    name: "Grilled Catfish (Point & Kill)", 
+                    description: "Fresh catfish grilled to perfection with special sauce", 
+                    price: 5500, 
+                    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 8, 
+                    name: "Peppered Goat Meat", 
+                    description: "Spicy stir-fried goat meat with onions and peppers", 
+                    price: 4800, 
+                    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 9, 
+                    name: "Fried Chicken & Chips", 
+                    description: "Crispy Nigerian-style fried chicken with french fries", 
+                    price: 3500, 
+                    image: "https://images.unsplash.com/photo-1562967916-eb82221dfb92?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                }
+            ],
+            "snacks": [
+                { 
+                    id: 10, 
+                    name: "Suya (Spicy Beef Skewers)", 
+                    description: "Grilled beef skewers with spicy suya spice and onions", 
+                    price: 1800, 
+                    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 11, 
+                    name: "Meat Pie", 
+                    description: "Flaky pastry filled with minced meat and vegetables", 
+                    price: 1200, 
+                    image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 12, 
+                    name: "Puff Puff", 
+                    description: "Sweet deep-fried dough balls (6 pieces)", 
+                    price: 800, 
+                    image: "https://images.unsplash.com/photo-1555507036-ab794f27d2e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                }
+            ],
+            "drinks": [
+                { 
+                    id: 13, 
+                    name: "Zobo Drink", 
+                    description: "Refreshing hibiscus drink with pineapple and ginger", 
+                    price: 1000, 
+                    image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 14, 
+                    name: "Chapman Cocktail", 
+                    description: "Nigerian signature cocktail drink", 
+                    price: 1500, 
+                    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                },
+                { 
+                    id: 15, 
+                    name: "Fresh Palm Wine", 
+                    description: "Fresh palm wine from the village (1 liter)", 
+                    price: 2500, 
+                    image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                }
+            ]
+        };
+
+        // Cart data
+        let cart = {};
+        let nextFoodId = 16;
+        let currentImageData = null;
+        let isOwnerAuthenticated = false;
+        const OWNER_PASSCODE = "1234"; // Change this in production!
+
+        // DOM Elements
+        const customerSection = document.getElementById('customerSection');
+        const ownerSection = document.getElementById('ownerSection');
+        const ownerToggle = document.getElementById('ownerToggle');
+        const cartToggle = document.getElementById('cartToggle');
+        const menuContainer = document.getElementById('menuContainer');
+        const cartItems = document.getElementById('cartItems');
+        const emptyCart = document.getElementById('emptyCart');
+        const cartTotalSection = document.getElementById('cartTotalSection');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const closeModal = document.getElementById('closeModal');
+        const orderSummary = document.getElementById('orderSummary');
+        const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+        const notification = document.getElementById('notification');
+        const foodList = document.getElementById('foodList');
+        const addFoodBtn = document.getElementById('addFoodBtn');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+        const foodNameInput = document.getElementById('foodName');
+        const foodPriceInput = document.getElementById('foodPrice');
+        const foodDescriptionInput = document.getElementById('foodDescription');
+        const foodCategoryInput = document.getElementById('foodCategory');
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageFileInput = document.getElementById('imageFileInput');
+        const imageUrlInput = document.getElementById('imageUrlInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        
+        // Authentication elements
+        const authModal = document.getElementById('authModal');
+        const passcodeInput = document.getElementById('passcodeInput');
+        const submitPasscode = document.getElementById('submitPasscode');
+        const authError = document.getElementById('authError');
+
+        // Initialize the app
+        function initApp() {
+            // Load saved data from localStorage
+            loadSavedData();
+            
+            // Render initial UI
+            renderMenu();
+            updateCartDisplay();
+            renderFoodList();
+            
+            // Add event listeners
+            setupEventListeners();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification("Welcome to Naija Delight! Taste authentic Nigerian cuisine.", "info");
+            }, 1000);
+        }
+
+        // Load saved data
+        function loadSavedData() {
+            const savedCart = localStorage.getItem('naijaDelightCart');
+            const savedMenu = localStorage.getItem('naijaDelightMenu');
+            const savedNextId = localStorage.getItem('naijaDelightNextId');
+            
+            if (savedCart) cart = JSON.parse(savedCart);
+            if (savedMenu) menuData = JSON.parse(savedMenu);
+            if (savedNextId) nextFoodId = parseInt(savedNextId);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Cart and checkout
+            ownerToggle.addEventListener('click', requestOwnerAccess);
+            clearCartBtn.addEventListener('click', clearCart);
+            checkoutBtn.addEventListener('click', showCheckoutModal);
+            closeModal.addEventListener('click', () => checkoutModal.classList.remove('active'));
+            confirmOrderBtn.addEventListener('click', confirmOrder);
+            
+            // Owner panel
+            addFoodBtn.addEventListener('click', addFoodItem);
+            resetFormBtn.addEventListener('click', resetFoodForm);
+            
+            // Image upload
+            imageUploadArea.addEventListener('click', () => imageFileInput.click());
+            imageUploadArea.addEventListener('dragover', handleDragOver);
+            imageUploadArea.addEventListener('drop', handleImageDrop);
+            imageFileInput.addEventListener('change', handleImageFileSelect);
+            imageUrlInput.addEventListener('input', handleImageUrlInput);
+            removeImageBtn.addEventListener('click', removeImage);
+            
+            // Authentication
+            submitPasscode.addEventListener('click', authenticateOwner);
+            passcodeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') authenticateOwner();
+            });
+            
+            // Close modals when clicking outside
+            checkoutModal.addEventListener('click', (e) => {
+                if (e.target === checkoutModal) checkoutModal.classList.remove('active');
+            });
+            
+            authModal.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    authModal.classList.remove('active');
+                    passcodeInput.value = '';
+                    authError.style.display = 'none';
+                }
+            });
+        }
+
+        // Request owner access
+        function requestOwnerAccess() {
+            if (isOwnerAuthenticated) {
+                toggleOwnerPanel();
+            } else {
+                authModal.classList.add('active');
+                passcodeInput.focus();
+            }
+        }
+
+        // Authenticate owner
+        function authenticateOwner() {
+            const enteredPasscode = passcodeInput.value;
+            
+            if (enteredPasscode === OWNER_PASSCODE) {
+                isOwnerAuthenticated = true;
+                authModal.classList.remove('active');
+                passcodeInput.value = '';
+                authError.style.display = 'none';
+                toggleOwnerPanel();
+                showNotification("Owner panel unlocked successfully!", "success");
+                
+                // Store authentication for session
+                sessionStorage.setItem('ownerAuthenticated', 'true');
+            } else {
+                authError.style.display = 'flex';
+                passcodeInput.value = '';
+                passcodeInput.focus();
+            }
+        }
+
+        // Toggle between customer and owner views
+        function toggleOwnerPanel() {
+            if (ownerSection.classList.contains('active')) {
+                ownerSection.classList.remove('active');
+                customerSection.style.display = 'block';
+                ownerToggle.innerHTML = '<i class="fas fa-user-shield"></i><span>Owner Panel</span>';
+            } else {
+                ownerSection.classList.add('active');
+                customerSection.style.display = 'none';
+                ownerToggle.innerHTML = '<i class="fas fa-utensils"></i><span>Customer Menu</span>';
+            }
+        }
+
+        // Render the menu
+        function renderMenu() {
+            menuContainer.innerHTML = '';
+            
+            for (const category in menuData) {
+                const categoryItems = menuData[category];
+                if (categoryItems.length === 0) continue;
+                
+                const categoryTitle = getCategoryTitle(category);
+                const categoryIcon = getCategoryIcon(category);
+                
+                const categoryHTML = `
+                    <div class="menu-category">
+                        <h2 class="category-title">
+                            <i class="fas ${categoryIcon}"></i>
+                            ${categoryTitle}
+                        </h2>
+                        <div class="menu-items">
+                            ${categoryItems.map(item => `
+                                <div class="menu-item">
+                                    <div class="item-image">
+                                        <img src="${item.image || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}" 
+                                             alt="${item.name}"
+                                             onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                                        <span class="image-overlay">₦${item.price.toLocaleString()}</span>
+                                    </div>
+                                    <div class="item-details">
+                                        <h3 class="item-name">${item.name}</h3>
+                                        <p class="item-desc">${item.description}</p>
+                                        <div class="item-footer">
+                                            <div class="item-price">
+                                                <span class="naira">₦</span>${item.price.toLocaleString()}
+                                            </div>
+                                            <button class="add-to-cart" data-id="${item.id}">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                menuContainer.innerHTML += categoryHTML;
+            }
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const foodId = parseInt(this.getAttribute('data-id'));
+                    addToCart(foodId);
+                });
+            });
+        }
+
+        // Render food list for owner
+        function renderFoodList() {
+            let allFoods = [];
+            
+            for (const category in menuData) {
+                menuData[category].forEach(item => {
+                    allFoods.push({...item, category});
+                });
+            }
+            
+            if (allFoods.length === 0) {
+                foodList.innerHTML = '<p style="text-align: center; color: var(--gray); padding: 3rem;">No food items yet. Add your first item!</p>';
+                return;
+            }
+            
+            foodList.innerHTML = allFoods.map(item => `
+                <div class="food-item" data-id="${item.id}">
+                    <div class="food-content">
+                        <div class="food-image">
+                            <img src="${item.image || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}" 
+                                 alt="${item.name}"
+                                 onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        </div>
+                        <div class="food-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.description}</p>
+                            <div style="display: flex; gap: 1.5rem; margin-top: 0.8rem;">
+                                <span class="food-price">₦${item.price.toLocaleString()}</span>
+                                <span style="color: var(--gray); font-size: 0.9rem;">
+                                    <i class="fas fa-tag"></i> ${getCategoryTitle(item.category)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="food-actions">
+                        <button class="btn-danger delete-food" data-id="${item.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add delete event listeners
+            document.querySelectorAll('.delete-food').forEach(button => {
+                button.addEventListener('click', function() {
+                    const foodId = parseInt(this.getAttribute('data-id'));
+                    deleteFoodItem(foodId);
+                });
+            });
+        }
+
+        // Image handling functions
+        function handleDragOver(e) {
+            e.preventDefault();
+            imageUploadArea.style.borderColor = 'var(--primary)';
+            imageUploadArea.style.background = '#f0f9f5';
+        }
+
+        function handleImageDrop(e) {
+            e.preventDefault();
+            imageUploadArea.style.borderColor = '#ccc';
+            imageUploadArea.style.background = '#fafafa';
+            
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                processImageFile(file);
+            } else {
+                showNotification('Please drop an image file', 'error');
+            }
+        }
+
+        function handleImageFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processImageFile(file);
+            }
+        }
+
+        function processImageFile(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('Image size should be less than 5MB', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImageData = e.target.result;
+                imagePreview.src = currentImageData;
+                imagePreviewContainer.style.display = 'inline-block';
+                imageUrlInput.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlInput() {
+            const url = imageUrlInput.value.trim();
+            if (url) {
+                currentImageData = url;
+                imagePreview.src = url;
+                imagePreviewContainer.style.display = 'inline-block';
+            }
+        }
+
+        function removeImage() {
+            currentImageData = null;
+            imagePreview.src = '';
+            imagePreviewContainer.style.display = 'none';
+            imageUrlInput.value = '';
+            imageFileInput.value = '';
+        }
+
+        // Add new food item
+        function addFoodItem() {
+            const name = foodNameInput.value.trim();
+            const price = parseFloat(foodPriceInput.value);
+            const description = foodDescriptionInput.value.trim();
+            const category = foodCategoryInput.value;
+            
+            if (!name || !price || price <= 0 || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!currentImageData) {
+                showNotification('Please add a food image', 'error');
+                return;
+            }
+            
+            const newItem = {
+                id: nextFoodId++,
+                name,
+                price,
+                description,
+                image: currentImageData,
+                category
+            };
+            
+            if (!menuData[category]) {
+                menuData[category] = [];
+            }
+            
+            menuData[category].push(newItem);
+            
+            // Update UI
+            renderMenu();
+            renderFoodList();
+            
+            // Save data
+            saveData();
+            
+            // Reset form
+            resetFoodForm();
+            
+            // Show success
+            showNotification(`"${name}" added to menu successfully!`, 'success');
+        }
+
+        // Delete food item
+        function deleteFoodItem(foodId) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+            
+            for (const category in menuData) {
+                const index = menuData[category].findIndex(item => item.id === foodId);
+                if (index !== -1) {
+                    const deletedItem = menuData[category][index];
+                    menuData[category].splice(index, 1);
+                    
+                    // Remove from cart if present
+                    if (cart[foodId]) {
+                        delete cart[foodId];
+                        updateCartDisplay();
+                        saveData();
+                    }
+                    
+                    // Update UI
+                    renderMenu();
+                    renderFoodList();
+                    
+                    showNotification(`"${deletedItem.name}" deleted from menu`, 'success');
+                    saveData();
+                    return;
+                }
+            }
+        }
+
+        // Reset food form
+        function resetFoodForm() {
+            foodNameInput.value = '';
+            foodPriceInput.value = '';
+            foodDescriptionInput.value = '';
+            foodCategoryInput.value = 'swallows';
+            imageUrlInput.value = '';
+            imageFileInput.value = '';
+            removeImage();
+            foodNameInput.focus();
+        }
+
+        // Cart functions
+        function addToCart(foodId) {
+            let foodItem = null;
+            for (const category in menuData) {
+                const item = menuData[category].find(item => item.id === foodId);
+                if (item) {
+                    foodItem = item;
+                    break;
+                }
+            }
+            
+            if (!foodItem) return;
+            
+            if (cart[foodId]) {
+                cart[foodId].quantity += 1;
+            } else {
+                cart[foodId] = {
+                    ...foodItem,
+                    quantity: 1
+                };
+            }
+            
+            updateCartDisplay();
+            showNotification(`Added ${foodItem.name} to cart!`, 'success');
+            saveData();
+        }
+
+        function updateCartQuantity(foodId, change) {
+            if (!cart[foodId]) return;
+            
+            const newQuantity = cart[foodId].quantity + change;
+            
+            if (newQuantity < 1) {
+                delete cart[foodId];
+            } else {
+                cart[foodId].quantity = newQuantity;
+            }
+            
+            updateCartDisplay();
+            saveData();
+        }
+
+        function clearCart() {
+            if (Object.keys(cart).length === 0) return;
+            
+            if (confirm('Clear all items from cart?')) {
+                cart = {};
+                updateCartDisplay();
+                saveData();
+                showNotification('Cart cleared', 'info');
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItemsArray = Object.values(cart);
+            const totalItems = cartItemsArray.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cartItemsArray.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Update cart count
+            cartCount.textContent = totalItems;
+            
+            if (totalItems === 0) {
+                emptyCart.style.display = 'block';
+                cartTotalSection.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                cartItems.innerHTML = '<div class="empty-cart" id="emptyCart"><i class="fas fa-shopping-basket"></i><h3>Your cart is empty</h3><p>Add delicious items from our menu</p></div>';
+            } else {
+                emptyCart.style.display = 'none';
+                cartTotalSection.style.display = 'flex';
+                checkoutBtn.style.display = 'block';
+                cartTotal.textContent = `₦${totalPrice.toLocaleString()}`;
+                
+                // Update cart items
+                cartItems.innerHTML = '';
+                cartItemsArray.forEach(item => {
+                    const cartItemHTML = `
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="${item.image || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}" 
+                                     alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <div class="cart-item-price">₦${item.price.toLocaleString()}</div>
+                            </div>
+                            <div class="cart-item-controls">
+                                <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                                <button class="remove-item" data-id="${item.id}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    cartItems.innerHTML += cartItemHTML;
+                });
+                
+                // Add event listeners
+                document.querySelectorAll('.decrease').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const foodId = parseInt(this.getAttribute('data-id'));
+                        updateCartQuantity(foodId, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const foodId = parseInt(this.getAttribute('data-id'));
+                        updateCartQuantity(foodId, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const foodId = parseInt(this.getAttribute('data-id'));
+                        delete cart[foodId];
+                        updateCartDisplay();
+                        saveData();
+                        showNotification('Item removed from cart', 'info');
+                    });
+                });
+            }
+        }
+
+        // Checkout functions
+        function showCheckoutModal() {
+            const cartItemsArray = Object.values(cart);
+            const totalPrice = cartItemsArray.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = totalPrice > 5000 ? 0 : 500;
+            const grandTotal = totalPrice + deliveryFee;
+            
+            let summaryHTML = `
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.2rem; color: var(--primary);">Order Summary</h3>
+                    <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 10px;">
+                        ${cartItemsArray.map(item => `
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <div>
+                                    <div style="font-weight: 600;">${item.name} × ${item.quantity}</div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">₦${item.price.toLocaleString()} each</div>
+                                </div>
+                                <div style="font-weight: 700;">₦${(item.price * item.quantity).toLocaleString()}</div>
+                            </div>
+                        `).join('')}
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #eee;">
+                            <div>Subtotal</div>
+                            <div>₦${totalPrice.toLocaleString()}</div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; color: ${deliveryFee === 0 ? 'var(--success)' : 'inherit'}">
+                            <div>Delivery Fee</div>
+                            <div>${deliveryFee === 0 ? 'FREE' : '₦500'}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 800; padding: 1.5rem; background: linear-gradient(135deg, #f0f9f5, #e0f2eb); border-radius: 10px; margin-top: 1rem;">
+                    <span>Total Amount:</span>
+                    <span>₦${grandTotal.toLocaleString()}</span>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1rem; background: #e8f5e9; border-radius: 10px;">
+                    <p style="color: var(--primary); margin-bottom: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Estimated delivery: 30-45 minutes
+                    </p>
+                    <p style="font-size: 0.9rem; color: var(--gray);">
+                        ${deliveryFee === 0 ? '🎉 Free delivery applied!' : 'Add ₦' + (5000 - totalPrice) + ' more for free delivery'}
+                    </p>
+                </div>
+            `;
+            
+            orderSummary.innerHTML = summaryHTML;
+            checkoutModal.classList.add('active');
+        }
+
+        function confirmOrder() {
+            const cartItemsArray = Object.values(cart);
+            const totalPrice = cartItemsArray.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryFee = totalPrice > 5000 ? 0 : 500;
+            const grandTotal = totalPrice + deliveryFee;
+            const orderId = 'ND' + Date.now().toString().slice(-8);
+            
+            // Create order object
+            const order = {
+                id: orderId,
+                items: cartItemsArray,
+                subtotal: totalPrice,
+                delivery: deliveryFee,
+                total: grandTotal,
+                timestamp: new Date().toISOString(),
+                status: 'preparing'
+            };
+            
+            // Save order to localStorage (in real app, send to server)
+            const orders = JSON.parse(localStorage.getItem('naijaDelightOrders') || '[]');
+            orders.push(order);
+            localStorage.setItem('naijaDelightOrders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = {};
+            updateCartDisplay();
+            saveData();
+            
+            // Close modal and show success
+            checkoutModal.classList.remove('active');
+            showNotification(`Order #${orderId} confirmed! Total: ₦${grandTotal.toLocaleString()}`, 'success');
+            
+            // Log order
+            console.log('Order placed:', order);
+        }
+
+        // Helper functions
+        function getCategoryTitle(category) {
+            const titles = {
+                'swallows': 'Swallows & Soups',
+                'rice': 'Rice Dishes',
+                'proteins': 'Proteins & Meat',
+                'snacks': 'Snacks',
+                'drinks': 'Drinks',
+                'desserts': 'Desserts'
+            };
+            return titles[category] || category;
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'swallows': 'fa-bread-slice',
+                'rice': 'fa-utensils',
+                'proteins': 'fa-drumstick-bite',
+                'snacks': 'fa-cookie-bite',
+                'drinks': 'fa-glass-whiskey',
+                'desserts': 'fa-ice-cream'
+            };
+            return icons[category] || 'fa-utensils';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const icon = type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            notification.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('naijaDelightCart', JSON.stringify(cart));
+            localStorage.setItem('naijaDelightMenu', JSON.stringify(menuData));
+            localStorage.setItem('naijaDelightNextId', nextFoodId.toString());
+        }
+
+        // Check if owner was authenticated in this session
+        function checkSessionAuth() {
+            if (sessionStorage.getItem('ownerAuthenticated') === 'true') {
+                isOwnerAuthenticated = true;
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSessionAuth();
+            initApp();
+        });
+    </script>
+</body>
+</html>
